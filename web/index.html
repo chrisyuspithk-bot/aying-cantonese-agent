@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阿影 · 粵語訂票數字人</title>
+<meta name="description" content="用廣東話同數字人傾偈訂戲飛：Google STT 聽、Google TTS 講。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="aurora"></div>
+<div class="grain"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">阿</div>
+    <div class="brand-text">
+      <h1>阿影</h1>
+      <p>粵語訂票數字人 · NVIDIA NIM + Google 語音</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <a class="ghost" href="aying-cantonese-agent.zip" download>下載</a>
+    <button id="btnDb" class="ghost">資料庫</button>
+    <button id="btnSettings" class="ghost">設定</button>
+    <button id="btnReset" class="ghost">重設對話</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage" id="stage">
+    <div class="stage-halo"></div>
+    <div class="avatar-wrap">
+      <svg class="avatar" id="avatar" viewBox="0 0 340 420" preserveAspectRatio="xMidYMax meet" role="img" aria-label="數字人阿影">
+        <defs>
+          <radialGradient id="haloGrad" cx="50%" cy="42%" r="55%">
+            <stop offset="0%" stop-color="#5fe3d0" stop-opacity=".55"/>
+            <stop offset="60%" stop-color="#6f6bff" stop-opacity=".18"/>
+            <stop offset="100%" stop-color="#6f6bff" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="skinGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+            <stop offset="0%" stop-color="#ffe6d5"/>
+            <stop offset="55%" stop-color="#f7cdb6"/>
+            <stop offset="100%" stop-color="#e6b098"/>
+          </linearGradient>
+          <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2a2440"/>
+            <stop offset="45%" stop-color="#3b3358"/>
+            <stop offset="100%" stop-color="#1b1729"/>
+          </linearGradient>
+          <linearGradient id="jacketGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1f4f5c"/>
+            <stop offset="55%" stop-color="#173a48"/>
+            <stop offset="100%" stop-color="#0f2733"/>
+          </linearGradient>
+          <linearGradient id="irisGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#2b3a5c"/>
+            <stop offset="100%" stop-color="#101828"/>
+          </linearGradient>
+          <linearGradient id="lipGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#b8535f"/>
+            <stop offset="100%" stop-color="#7c2f3c"/>
+          </linearGradient>
+          <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="7"/>
+          </filter>
+        </defs>
+
+        <circle cx="170" cy="186" r="166" fill="url(#haloGrad)"/>
+
+        <!-- 身體 -->
+        <path d="M48 420 C50 342 90 300 170 300 C250 300 290 342 292 420 Z" fill="url(#jacketGrad)"/>
+        <path d="M170 308 L146 420 L194 420 Z" fill="#0d2330" opacity=".65"/>
+        <path d="M144 302 C156 336 184 336 196 302 C204 308 208 320 206 328 L170 348 L134 328 C132 320 136 308 144 302 Z" fill="#0a1a24" opacity=".8"/>
+
+        <!-- 頸 -->
+        <path d="M138 250 L138 300 C138 316 202 316 202 300 L202 250 Z" fill="#e2ab93"/>
+        <path d="M138 250 L138 282 C158 298 182 298 202 282 L202 250 Z" fill="#c68d76" opacity=".5"/>
+
+        <!-- 耳 -->
+        <ellipse cx="104" cy="188" rx="9" ry="14" fill="#f0bda6"/>
+        <ellipse cx="236" cy="188" rx="9" ry="14" fill="#f0bda6"/>
+
+        <!-- 後髮 -->
+        <path d="M170 68 C110 68 84 112 86 176 C88 232 92 270 104 296
+                 C110 264 110 228 114 206 C118 240 116 274 126 296 C134 266 136 238 138 216
+                 C148 234 192 234 202 216 C204 240 206 268 214 296 C224 272 222 240 226 206
+                 C230 228 230 264 236 296 C248 270 252 232 254 176 C256 112 230 68 170 68 Z" fill="url(#hairGrad)"/>
+
+        <!-- 面 -->
+        <ellipse cx="170" cy="184" rx="64" ry="76" fill="url(#skinGrad)"/>
+
+        <!-- 瀏海 -->
+        <path d="M106 176 C104 118 134 84 174 84 C214 84 242 118 238 176
+                 C234 152 224 136 206 130 C184 122 158 134 140 150
+                 C130 160 116 162 106 158 Z" fill="url(#hairGrad)"/>
+        <path d="M122 124 C142 102 180 94 206 102" stroke="#4d4470" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/>
+
+        <!-- 眉 -->
+        <path d="M126 157 C136 149 152 149 160 155" stroke="#3a2f45" stroke-width="5.6" fill="none" stroke-linecap="round"/>
+        <path d="M214 157 C204 149 188 149 180 155" stroke="#3a2f45" stroke-width="5.6" fill="none" stroke-linecap="round"/>
+
+        <!-- 眼 -->
+        <g class="eye" id="eyeL">
+          <ellipse cx="143" cy="179" rx="14.5" ry="10" fill="#fff8f4"/>
+          <circle cx="143" cy="179" r="8.4" fill="url(#irisGrad)"/>
+          <circle cx="143" cy="179" r="3.9" fill="#0a0d14"/>
+          <circle cx="146.4" cy="175.6" r="2.5" fill="#ffffff" opacity=".95"/>
+          <path d="M129 179 C137 169 150 169 157 179" stroke="#2c2438" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+          <path d="M156 172 L161 168" stroke="#2c2438" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g class="eye" id="eyeR">
+          <ellipse cx="197" cy="179" rx="14.5" ry="10" fill="#fff8f4"/>
+          <circle cx="197" cy="179" r="8.4" fill="url(#irisGrad)"/>
+          <circle cx="197" cy="179" r="3.9" fill="#0a0d14"/>
+          <circle cx="200.4" cy="175.6" r="2.5" fill="#ffffff" opacity=".95"/>
+          <path d="M183 179 C190 169 203 169 211 179" stroke="#2c2438" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+          <path d="M184 172 L179 168" stroke="#2c2438" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <!-- 鼻 -->
+        <path d="M170 190 C167 202 165 208 170 211 C174 213 177 210 176 207" stroke="#cf9b83" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+
+        <!-- 腮紅 -->
+        <ellipse cx="124" cy="208" rx="15" ry="8" fill="#ff9d94" opacity=".26" filter="url(#soft)"/>
+        <ellipse cx="216" cy="208" rx="15" ry="8" fill="#ff9d94" opacity=".26" filter="url(#soft)"/>
+
+        <!-- 嘴 -->
+        <g id="mouth">
+          <path id="mouthPath" d="M152 224 Q170 228 188 224 Q170 232 152 224 Z" fill="url(#lipGrad)"/>
+          <path id="mouthLine" d="M152 224 Q170 228 188 224" stroke="#8e3a45" stroke-width="1.6" fill="none" opacity=".65"/>
+        </g>
+
+        <!-- 耳機 / 收音咪 -->
+        <path d="M98 178 C98 116 130 76 170 76 C210 76 242 116 242 178" stroke="#2ee0c6" stroke-width="4" fill="none" opacity=".5" stroke-linecap="round"/>
+        <circle cx="100" cy="192" r="9.5" fill="#173a48" stroke="#2ee0c6" stroke-width="2.8"/>
+        <circle cx="240" cy="192" r="9.5" fill="#173a48" stroke="#2ee0c6" stroke-width="2.8"/>
+        <path d="M240 202 C240 236 222 252 198 256" stroke="#2ee0c6" stroke-width="3" fill="none" opacity=".75" stroke-linecap="round"/>
+        <circle cx="196" cy="257" r="5" fill="#2ee0c6"/>
+        <circle id="micGlow" cx="196" cy="257" r="10" fill="#2ee0c6" opacity="0"/>
+      </svg>
+    </div>
+
+    <div class="nametag">
+      <span class="name">阿影</span>
+      <span class="dot">·</span>
+      <span class="role">訂票助理</span>
+    </div>
+
+    <div class="status" id="status" data-state="idle">
+      <span class="pulse"></span>
+      <span id="statusText">待機中</span>
+    </div>
+
+    <div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i></div>
+
+    <div class="caption" id="caption">撳下個咪，或者直接打字，我就同你訂戲飛。</div>
+
+    <div class="quick" id="quick">
+      <button data-say="有咩戲做緊？">有咩戲做緊？</button>
+      <button data-say="旺角戲院今晚有咩場？">旺角戲院今晚有咩場？</button>
+      <button data-say="我想訂兩張星際奇兵，七點半嗰場。">我想訂兩張飛</button>
+    </div>
+  </section>
+
+  <section class="chat">
+    <div class="chat-head">
+      <span class="chat-title">對話紀錄</span>
+      <span class="badge" id="voiceBadge">Google 粵語語音</span>
+    </div>
+
+    <div class="log" id="log"></div>
+
+    <div class="composer">
+      <button id="micBtn" class="mic" aria-label="開始講嘢" title="撳一下開始講嘢">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15Z"/>
+          <path fill="currentColor" d="M18.5 11.5a.9.9 0 0 0-1.8 0 4.7 4.7 0 0 1-9.4 0 .9.9 0 0 0-1.8 0 6.5 6.5 0 0 0 5.6 6.4v2.2a.9.9 0 0 0 1.8 0v-2.2a6.5 6.5 0 0 0 5.6-6.4Z"/>
+        </svg>
+      </button>
+      <input id="input" type="text" placeholder="打字或者撳咪講嘢…" autocomplete="off" enterkeyhint="send">
+      <button id="sendBtn" class="send" aria-label="傳送">傳送</button>
+    </div>
+  </section>
+</main>
+
+<!-- 設定 -->
+<div class="modal hidden" id="settingsModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>設定</h2>
+      <button class="icon-btn" data-close="settingsModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="section-title">代理人（NVIDIA NIM）</p>
+      <label>Base URL<input id="setBaseUrl" placeholder="https://integrate.api.nvidia.com/v1"></label>
+      <label>模型<input id="setModel" placeholder="nvidia/nemotron-3-ultra-550b-a55b"></label>
+      <label>API Key<input id="setKey" type="password" placeholder="nvapi-..."></label>
+      <p class="note" id="llmNote"></p>
+
+      <p class="section-title">語音合成（TTS）</p>
+      <label>引擎
+        <select id="setTts">
+          <option value="google-cloud">Google Cloud TTS（yue-HK，最靚）</option>
+          <option value="google-translate">Google 翻譯語音（免 key 後備）</option>
+          <option value="browser">瀏覽器語音（zh-HK）</option>
+        </select>
+      </label>
+      <label>語音
+        <input id="setVoice" list="voiceList" placeholder="yue-HK-Standard-A">
+        <datalist id="voiceList">
+          <option value="yue-HK-Standard-A">粵語女聲 A</option>
+          <option value="yue-HK-Standard-B">粵語男聲 B</option>
+          <option value="yue-HK-Standard-C">粵語女聲 C</option>
+          <option value="yue-HK-Standard-D">粵語男聲 D</option>
+        </datalist>
+      </label>
+      <label>語速 <span class="range-val" id="rateVal">1.0</span>
+        <input id="setRate" type="range" min="0.6" max="1.4" step="0.05" value="1">
+      </label>
+      <label class="row"><input id="setAutoSpeak" type="checkbox" checked> 自動朗讀回覆</label>
+      <label class="row"><input id="setHandsFree" type="checkbox" checked> 免持模式（講完自動再聽）</label>
+
+      <p class="section-title">語音辨識（STT）</p>
+      <label>引擎
+        <select id="setStt">
+          <option value="google">Google（瀏覽器 Web Speech，即時）</option>
+          <option value="google-cloud">Google Cloud STT（需要 key，後備）</option>
+        </select>
+      </label>
+      <label>Google API Key（TTS / STT 共用，留空就用伺服器環境變數）
+        <input id="setGoogleKey" type="password" placeholder="AIza...">
+      </label>
+      <p class="note" id="googleNote"></p>
+
+      <div class="modal-actions">
+        <button class="ghost" id="btnTestVoice">試聽語音</button>
+        <button class="primary" data-close="settingsModal" id="btnSaveSettings">儲存</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 資料庫 -->
+<div class="modal hidden" id="dbModal">
+  <div class="modal-card wide">
+    <div class="modal-head">
+      <h2>movie_db.json</h2>
+      <button class="icon-btn" data-close="dbModal">✕</button>
+    </div>
+    <div class="modal-body" id="dbBody"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

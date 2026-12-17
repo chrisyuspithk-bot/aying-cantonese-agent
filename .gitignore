@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+movie_db.json
+.env
+nohup.out
+*.log
